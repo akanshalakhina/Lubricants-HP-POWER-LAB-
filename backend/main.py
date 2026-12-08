@@ -13,17 +13,16 @@ from pydantic import BaseModel, Field
 
 from backend.catalog import DISTRICT_MAP, PLANT_MAP, SKU_MAP, catalog_summary
 from backend.copilot import WorkshopCopilotState
-from backend.forecasting import SCENARIO_DEFINITIONS, DemandForecastEngine
+from backend.forecasting import SCENARIO_DEFINITIONS
 from backend.impact import national_stake, pilot_impact
-from backend.intelligence import DecisionIntelligence
+from backend.bootstrap import load_engine
 from backend.micro_market import compute_micro_market_opportunities
 from backend.store import Store
 
 # ---------------------------------------------------------------------------
 # Engine + state
 # ---------------------------------------------------------------------------
-forecast_engine = DemandForecastEngine()
-intel = DecisionIntelligence(forecast_engine)
+forecast_engine, intel, ENGINE_SOURCE = load_engine()  # pre-trained artefact when available
 _twin_cache: dict = {}
 store = Store()
 copilot_state = WorkshopCopilotState()
@@ -127,6 +126,7 @@ def health_check() -> dict:
         "model": forecast_engine.diagnostics.model_name,
         "holdout_wmape_pct": forecast_engine.diagnostics.holdout_wmape_pct,
         "database": str(store.path.name),
+        "engine_source": ENGINE_SOURCE,
     }
 
 

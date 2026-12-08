@@ -16,6 +16,11 @@ from pathlib import Path
 from typing import List, Optional
 
 _DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lubepulse.db"
+if os.environ.get("VERCEL"):
+    # Serverless file systems are read-only except the temp folder (per-instance, reset on cold start).
+    import tempfile
+
+    _DEFAULT_DB = Path(tempfile.gettempdir()) / "lubepulse.db"
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS restock_orders (

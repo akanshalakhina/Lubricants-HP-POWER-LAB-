@@ -55,4 +55,15 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 Open http://127.0.0.1:8000. Before a live demo, press **Reset demo data** on the Business Case screen.
 
+## Deploy free on Vercel
+
+The repo is ready for Vercel (`vercel.json`, `api/index.py`, `.python-version`):
+1. vercel.com → **Add New → Project** → import this GitHub repo → **Deploy** (no settings to change).
+2. Vercel builds the React app to its CDN and runs FastAPI as a Python function behind `/api/*`.
+
+The model, backtest and forecast cache are pre-trained in `backend/artifacts/engine.pkl`, so a cold start loads in a few
+seconds instead of retraining. After changing the model or data code, rebuild it with `python -m backend.bootstrap`
+(the app falls back to training if library versions don't match). On Vercel, demo actions are stored in the function's
+temp folder, so they reset when the instance is recycled.
+
 > All district, SKU and inventory data is simulated for the prototype. Assumptions (freight rate, plant spare capacity, error model) are named constants in `backend/intelligence.py`. The pilot replaces them with HPCL secondary-sales and plant ERP data.
