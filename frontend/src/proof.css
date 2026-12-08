@@ -156,3 +156,65 @@
 .xd-wa-bubble > div:first-child { font-weight: 700; }
 .xd-wa-time { position: absolute; right: 8px; bottom: 3px; font-size: 10px; color: #53bdeb; }
 .xd-actions { display: flex; gap: 10px; margin-top: 18px; align-items: center; }
+
+/* ---------- v3.1 polish ---------- */
+.col-12 { grid-column: span 12; }
+.sidebar-note {
+  margin-top: 4px; font-size: 11px; color: #64748b; padding: 6px 8px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.12); text-align: center;
+}
+.impact-twin {
+  margin: 14px 0 4px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.55; color: #134e4a;
+  background: var(--status-ok-bg); border: 1px solid rgba(15, 118, 110, 0.2);
+}
+.table-wrap { overflow-x: auto; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1120px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .main-area, .card, .split-12 > * { min-width: 0; }
+  .split-12 { grid-template-columns: minmax(0, 1fr); }
+  .split-12 > [class*='col-'] { grid-column: 1 / -1; }
+  .sidebar { padding: 12px 16px; gap: 8px; }
+  .sidebar > div:first-child { display: flex; flex-direction: column; gap: 6px; }
+  .brand-lockup { border-bottom: 0; padding-bottom: 4px; }
+  .nav-section-label { display: none; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+  .nav-btn { width: auto; flex: 0 0 auto; white-space: nowrap; }
+  .pitch-launch { margin-top: 4px; width: auto; align-self: flex-start; }
+  .sidebar-footer { display: none; }
+  .main-area { padding: 18px 16px 120px; }
+  .pitch-bar { left: 12px; right: 12px; }
+  .n3d-versus { display: none; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px) {
+  .page-header { flex-direction: column; }
+  .header-controls { width: 100%; flex-wrap: wrap !important; }
+  .header-controls .select-control { max-width: none !important; flex: 1 1 100%; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  .kpi-delta { font-size: 11px; }
+  .page-title { font-size: 19px; }
+  html, body { overflow-x: hidden; }
+  .kpi-card { padding: 12px; }
+  .kpi-value { font-size: 20px; }
+  .n3d-wrap { height: 520px; }
+  .n3d-stats { top: 54px; bottom: auto; left: 12px; right: 12px; justify-content: space-between; gap: 6px; }
+  .n3d-stats > div { min-width: 0; flex: 1; padding: 6px 8px; }
+  .n3d-stats b { font-size: 14px; }
+  .n3d-stats span { font-size: 9.5px; line-height: 1.2; display: block; }
+  .n3d-head { left: 14px; right: 14px; }
+  .n3d-sub, .n3d-hint, .n3d-btn { display: none; }
+  .n3d-legend { left: 12px; right: 12px; bottom: 10px; gap: 8px; font-size: 10.5px; }
+  .n3d-controls { bottom: 40px; width: calc(100% - 24px); }
+  .n3d-seg button { padding: 6px 9px; font-size: 11.5px; }
+  .n3d-timeline input[type='range'] { width: 150px; }
+  .proof-compare { grid-template-columns: 1fr; }
+  .proof-slider { min-width: 0; width: 100%; }
+  .card-header { flex-wrap: wrap; }
+  .xd-kpis { grid-template-columns: 1fr 1fr; }
+  .xd-driver { grid-template-columns: 120px 1fr 64px; }
+  .pitch-body { flex-wrap: wrap; gap: 10px; }
+  .pitch-metric { font-size: 15px; }
+}

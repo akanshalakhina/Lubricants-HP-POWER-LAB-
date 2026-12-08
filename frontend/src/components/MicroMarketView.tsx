@@ -17,6 +17,7 @@ export const MicroMarketView: React.FC<MicroMarketViewProps> = ({
   onFilterChange,
   onPushStarterBundle,
 }) => {
+  const [showAllPins, setShowAllPins] = useState(false);
   const [pushedPincodes, setPushedPincodes] = useState<Set<string>>(new Set());
   const [busyPin, setBusyPin] = useState<string | null>(null);
 
@@ -120,7 +121,7 @@ export const MicroMarketView: React.FC<MicroMarketViewProps> = ({
               </tr>
             </thead>
             <tbody>
-              {data.pincodes.map((p) => {
+              {data.pincodes.slice(0, showAllPins ? data.pincodes.length : 6).map((p) => {
                 const pushed = pushedPincodes.has(p.pincode);
                 return (
                   <tr key={p.pincode}>
@@ -197,6 +198,13 @@ export const MicroMarketView: React.FC<MicroMarketViewProps> = ({
             </tbody>
           </table>
         </div>
+        {data.pincodes.length > 6 && (
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 12 }}>
+            <button className="btn-secondary" onClick={() => setShowAllPins((v) => !v)}>
+              {showAllPins ? 'Show top 6' : `Show all ${data.pincodes.length} pincodes`}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

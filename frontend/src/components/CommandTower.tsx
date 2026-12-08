@@ -21,7 +21,6 @@ import type {
   ScenarioDef,
   TwinResponse,
 } from '../types';
-import { IndiaClusterMap } from './IndiaClusterMap';
 import type { TwinCue } from './Network3D';
 
 const Network3D = lazy(() => import('./Network3D'));
@@ -65,6 +64,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
 }) => {
   const [selectedSkuId, setSelectedSkuId] = useState<string>('ALL');
   const [approvingKey, setApprovingKey] = useState<string | null>(null);
+  const [showAllAlerts, setShowAllAlerts] = useState(false);
 
   const filteredRecords = useMemo(() => {
     return data.all_records.filter((r) => {
@@ -145,8 +145,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
         <div>
           <h1 className="page-title">Demand Sensing & Pre-Positioning Tower</h1>
           <p className="page-subtitle">
-            4–6 week forward SKU intelligence across 16 Indian industrial & highway clusters ·{' '}
-            <span className="mono">{data.diagnostics.holdout_wmape_pct}%</span> holdout WMAPE
+            6-week demand forecast for 16 industrial &amp; highway clusters × 10 HP grades, with the stock to move now
           </p>
         </div>
         <div className="header-controls" style={{ flexWrap: 'nowrap' }}>
@@ -178,6 +177,21 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
             {skus.map((s) => (
               <option key={s.sku_id} value={s.sku_id}>
                 {s.name}
+              </option>
+            ))}
+          </select>
+          <select
+            id="district-filter-select"
+            className="select-control"
+            style={{ maxWidth: 200 }}
+            value={selectedDistrictId}
+            onChange={(e) => onSelectDistrict(e.target.value)}
+            aria-label="Filter by cluster"
+          >
+            <option value="">All 16 clusters</option>
+            {data.district_summaries.map((d) => (
+              <option key={d.district_id} value={d.district_id}>
+                {d.name.split(' (')[0]}
               </option>
             ))}
           </select>
@@ -232,24 +246,9 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
         </Suspense>
       </div>
 
-      {/* Primary Visual Split: Map (5 cols) + Trajectory Chart (7 cols) */}
-      <div className="split-12" style={{ marginBottom: '20px' }}>
-        <div className="card col-5">
-          <div className="card-header">
-            <div>
-              <h2 className="card-title">Plant-to-Cluster Supply Network</h2>
-              <p className="card-caption">5 HPCL blending hubs linked to 16 demand clusters</p>
-            </div>
-          </div>
-          <IndiaClusterMap
-            districts={data.district_summaries}
-            plants={plants}
-            selectedDistrictId={selectedDistrictId}
-            onSelectDistrict={onSelectDistrict}
-          />
-        </div>
-
-        <div className="card col-7" style={{ display: 'flex', flexDirection: 'column' }}>
+      {/* Forecast vs reactive ordering (full width) */}
+      <div style={{ marginBottom: '20px' }}>
+        <div className="card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="card-header">
             <div>
               <h2 className="card-title">
@@ -278,6 +277,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
                 />
                 <YAxis
                   width={68}
+                  domain={[(min: number) => Math.max(0, Math.floor((min * 0.85) / 100) * 100), 'auto']}
                   tickMargin={6}
                   tick={{ fontSize: 11.5, fill: '#64748b', fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
@@ -347,9 +347,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
             <span>
               <strong>Driver insight:</strong> {data.scenario.summary}
             </span>
-            <span className="mono" style={{ color: '#0b2545', whiteSpace: 'nowrap' }}>
-              n={data.diagnostics.training_rows} panel rows
-            </span>
+
           </div>
         </div>
       </div>
@@ -363,9 +361,11 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
               High-margin SKUs projected to hit stockout under reactive ordering; dispatch from blending hub ahead of demand
             </p>
           </div>
-          <span className="mono" style={{ fontSize: 12, color: '#64748b' }}>
-            Showing {Math.min(12, priorityQueue.length)} of {priorityQueue.length} alerts
-          </span>
+          {priorityQueue.length > 8 && (
+            <button className="btn-secondary" onClick={() => setShowAllAlerts((v) => !v)}>
+              {showAllAlerts ? 'Show top 8' : `Show all ${priorityQueue.length} alerts`}
+            </button>
+          )}
         </div>
 
         <div className="table-wrap">
@@ -391,7 +391,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
                   </td>
                 </tr>
               ) : (
-                priorityQueue.slice(0, 12).map((r) => {
+                priorityQueue.slice(0, showAllAlerts ? priorityQueue.length : 8).map((r) => {
                 const key = `${r.district_id}::${r.sku_id}`;
                 const isApproved = approvedSet.has(key);
                 return (
@@ -467,9 +467,9 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
         </div>
       </div>
 
-      {/* Bottom Row: Working Capital Rebalance + Scheduled Transfers */}
+      {/* Bottom Row: Working Capital Rebalance + Scheduled Transfers (shown once something is approved) */}
       <div className="split-12">
-        <div className="card col-7">
+        <div className={`card ${data.approved_transfers.length ? 'col-7' : 'col-12'}`}>
           <div className="card-header">
             <div>
               <h2 className="card-title">Trapped Working Capital Rebalance</h2>
@@ -506,6 +506,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
           </div>
         </div>
 
+        {data.approved_transfers.length > 0 && (
         <div className="card col-5">
           <div className="card-header">
             <div>
@@ -552,6 +553,7 @@ export const CommandTower: React.FC<CommandTowerProps> = ({
             </div>
           )}
         </div>
+        )}
       </div>
     </div>
   );

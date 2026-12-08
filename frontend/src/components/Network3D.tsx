@@ -309,6 +309,7 @@ function CameraRig({ target }: { target: [number, number] | null }) {
 /* ------------------------------------------------------------------ */
 export default function Network3D({ districts, plants, selectedDistrictId, onSelectDistrict, twin, optimize, cue }: Props) {
   const params = new URLSearchParams(window.location.search);
+  const narrow = window.innerWidth < 720;
   const [spin, setSpin] = useState(() => !params.has('still'));
   const [mode, setMode] = useState<ViewMode>(() => {
     const m = params.get('twin');
@@ -435,7 +436,7 @@ export default function Network3D({ districts, plants, selectedDistrictId, onSel
 
   return (
     <div className="n3d-wrap">
-      <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 13.8, 17.2], fov: 38 }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
+      <Canvas shadows dpr={[1, 2]} camera={{ position: narrow ? [0, 19, 24] : [0, 13.8, 17.2], fov: narrow ? 46 : 38 }} gl={{ preserveDrawingBuffer: true, antialias: true }}>
         <color attach="background" args={['#06142b']} />
         <fog attach="fog" args={['#06142b', 20, 40]} />
         <ambientLight intensity={0.55} />
@@ -516,7 +517,7 @@ export default function Network3D({ districts, plants, selectedDistrictId, onSel
             );
           })}
         </group>
-        <OrbitControls makeDefault enablePan={false} minDistance={7} maxDistance={26} maxPolarAngle={Math.PI / 2.25} autoRotate={spin && !selected} autoRotateSpeed={0.55} target={[0, 0, 1.1]} />
+        <OrbitControls makeDefault enablePan={false} minDistance={7} maxDistance={narrow ? 34 : 26} maxPolarAngle={Math.PI / 2.25} autoRotate={spin && !selected} autoRotateSpeed={0.55} target={[0, 0, 1.1]} />
         <CameraRig target={selected ? toXZ(selected.lat, selected.lon) : null} />
       </Canvas>
 

@@ -291,7 +291,6 @@ export function App() {
             >
               <FlaskConical size={16} strokeWidth={1.6} />
               <span>Proof Lab</span>
-              <span className="nav-badge ok">NEW</span>
             </button>
             <button
               className={`nav-btn ${activeTab === 'micromarket' ? 'active' : ''}`}
@@ -327,29 +326,20 @@ export function App() {
 
         <div className="sidebar-footer">
           <div className="sidebar-meta-row">
-            <span>Backtest error · ML / rule</span>
-            <span className="mono" style={{ color: '#e2e8f0' }}>
-              {backtest.headline.ml_wmape_pct} / {backtest.headline.reactive_wmape_pct}%
-            </span>
+            <span>Forecast error, 4 wks ahead</span>
+            <span className="mono" style={{ color: '#e2e8f0' }}>{backtest.headline.ml_wmape_pct}%</span>
           </div>
           <div className="sidebar-meta-row">
-            <span>ML Holdout WMAPE</span>
-            <span className="mono" style={{ color: '#e2e8f0' }}>
-              {forecast.diagnostics.holdout_wmape_pct}%
-            </span>
+            <span>Today's reorder rule</span>
+            <span className="mono" style={{ color: '#fda4af' }}>{backtest.headline.reactive_wmape_pct}%</span>
           </div>
           <div className="sidebar-meta-row">
-            <span>Blending Hubs</span>
+            <span>Network</span>
             <span className="mono" style={{ color: '#e2e8f0' }}>
-              {catalog.plants.length} plants
+              16 × {catalog.skus.length} · {catalog.plants.length} plants
             </span>
           </div>
-          <div className="sidebar-meta-row">
-            <span>Active SKUs</span>
-            <span className="mono" style={{ color: '#e2e8f0' }}>
-              {catalog.skus.length} grades
-            </span>
-          </div>
+          <div className="sidebar-note">Prototype on simulated data</div>
         </div>
       </aside>
 

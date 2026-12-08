@@ -41,3 +41,5 @@ scripts/generate_round2_deck.py
 scripts/build_deck_visuals.py
 scripts/export_slides_png.ps1
 deliverables/*.md
+
+deliverables/assets/live_review/

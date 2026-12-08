@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Box, Repeat, RotateCcw, Truck, Wrench } from 'lucide-react';
 import { api } from '../api';
-import type { ActivityEvent, ImpactResponse } from '../types';
+import type { ActivityEvent, ImpactResponse, TwinResponse } from '../types';
 
 interface Props {
   scenario: string;
@@ -42,6 +42,11 @@ export function ImpactView({ scenario, scenarios, refreshKey, onReset }: Props) 
   const [impact, setImpact] = useState<ImpactResponse | null>(null);
   const [events, setEvents] = useState<ActivityEvent[]>([]);
   const [resetting, setResetting] = useState(false);
+  const [twin, setTwin] = useState<TwinResponse | null>(null);
+
+  useEffect(() => {
+    api.getTwin(sc).then(setTwin).catch(() => setTwin(null));
+  }, [sc, refreshKey]);
 
   useEffect(() => {
     const t = setTimeout(async () => {
@@ -142,6 +147,14 @@ export function ImpactView({ scenario, scenarios, refreshKey, onReset }: Props) 
           </div>
           <Slider label="Stockouts captured by early sensing" value={capture} min={10} max={80} step={5} suffix="%" onChange={setCapture} />
           <Slider label="Slow stock rebalanced between distributors" value={rebalance} min={5} max={60} step={5} suffix="%" onChange={setRebalance} />
+          {twin && (
+            <div className="impact-twin">
+              <b>Digital twin cross-check</b> (Proof Lab, {twin.runs} runs, P{twin.service_level_pct} safety stock):
+              lost counter sales fall <b>{twin.delta.lost_sales_reduction_pct}%</b>, keeping{' '}
+              <b>₹{twin.delta.margin_saved_lakhs}L</b> of margin in 6 weeks with{' '}
+              <b>{Math.abs(twin.delta.inventory_change_pct)}% less stock</b>. The sliders above are the more conservative view.
+            </div>
+          )}
           <p className="impact-note">{impact?.pilot.note}</p>
         </section>
       </div>
@@ -150,7 +163,7 @@ export function ImpactView({ scenario, scenarios, refreshKey, onReset }: Props) 
         <div className="card-header">
           <div>
             <div className="card-title">Live activity log</div>
-            <div className="card-caption">Every workshop restock, distributor approval and plant transfer, stored in SQLite</div>
+            <div className="card-caption">Every workshop restock, distributor approval and plant transfer made in this demo</div>
           </div>
           <button className="btn-secondary" onClick={handleReset} disabled={resetting}>
             <RotateCcw size={14} /> {resetting ? 'Resetting…' : 'Reset demo data'}
