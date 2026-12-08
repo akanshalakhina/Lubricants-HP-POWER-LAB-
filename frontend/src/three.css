@@ -1,0 +1,71 @@
+/* ---------- 3D Demand Network ---------- */
+.n3d-card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 40px -18px rgba(6, 20, 43, 0.65), 0 4px 12px rgba(6, 20, 43, 0.18);
+}
+.n3d-wrap {
+  position: relative;
+  height: 520px;
+  background: radial-gradient(ellipse at 50% 35%, #0e2a55 0%, #06142b 70%);
+}
+.n3d-overlay { position: absolute; color: #e6eefc; }
+.n3d-head { top: 18px; left: 22px; }
+.n3d-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.n3d-sub { font-size: 12.5px; color: #9fb4d6; margin-top: 2px; }
+.n3d-stats { top: 18px; right: 22px; display: flex; gap: 10px; }
+.n3d-stats > div {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 110px;
+}
+.n3d-stats b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.n3d-stats span { font-size: 11px; color: #9fb4d6; }
+.n3d-legend { left: 22px; bottom: 18px; display: flex; gap: 14px; font-size: 12px; color: #c7d5ee; flex-wrap: wrap; }
+.n3d-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.n3d-btn {
+  right: 22px; bottom: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e6eefc; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.n3d-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.n3d-hint { right: 22px; bottom: 52px; font-size: 11px; color: #7f95ba; }
+.n3d-tag {
+  font: 700 10px 'JetBrains Mono', ui-monospace, monospace;
+  color: #dbe7ff; background: rgba(6, 20, 43, 0.72); border: 1px solid rgba(127, 182, 255, 0.35);
+  padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+}
+.n3d-tag.sel { background: #ffffff; color: #0b2545; border-color: #ffffff; }
+.n3d-tag.plant { color: #f6d58a; border-color: rgba(232, 180, 74, 0.5); }
+.n3d-tip {
+  display: flex; flex-direction: column; gap: 2px; min-width: 170px;
+  background: rgba(255, 255, 255, 0.97); color: #0f172a; border-radius: 10px; padding: 8px 11px;
+  font-size: 11.5px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); white-space: nowrap;
+}
+.n3d-tip strong { font-size: 13px; }
+
+/* ---------- 3D depth for cards ---------- */
+.kpi-grid, .impact-kpis { perspective: 900px; }
+.kpi-card, .impact-kpi {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 20px -12px rgba(11, 37, 69, 0.35);
+  background-image: linear-gradient(160deg, #ffffff 0%, #f5f8fc 100%);
+  will-change: transform;
+}
+.kpi-card:hover, .impact-kpi:hover {
+  box-shadow: 0 1px 0 #fff inset, 0 22px 36px -16px rgba(11, 37, 69, 0.45), 0 6px 14px rgba(11, 37, 69, 0.1);
+}
+.kpi-card .kpi-value, .impact-kpi .impact-kpi-num { transform: translateZ(28px); }
+.kpi-card .kpi-label, .kpi-card .kpi-delta { transform: translateZ(14px); }
+.card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 28px -18px rgba(11, 37, 69, 0.35);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.card:hover:not(.n3d-card) { box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 40px -20px rgba(11, 37, 69, 0.45); transform: translateY(-2px); }

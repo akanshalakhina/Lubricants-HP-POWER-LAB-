@@ -1,0 +1,43 @@
+# --- Excluded by request: presentations, PDFs, tests ---
+*.pdf
+*.ppt
+*.pptx
+*.key
+tests/
+test_*.py
+*_test.py
+.pytest_cache/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- Node / build output ---
+frontend/node_modules/
+frontend/dist/
+
+# --- Local data, logs, scratch ---
+data/*.db
+*.log
+_backup_*/
+scripts/dev/
+deliverables/slide_previews/
+deliverables/assets/_*
+deliverables/assets/app/
+deliverables/assets/*.png
+deliverables/assets/*.html
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Presentation tooling and slide notes (kept local) ---
+scripts/generate_round2_deck.py
+scripts/build_deck_visuals.py
+scripts/export_slides_png.ps1
+deliverables/*.md

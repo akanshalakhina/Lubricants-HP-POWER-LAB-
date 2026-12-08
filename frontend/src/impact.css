@@ -1,0 +1,43 @@
+/* ---------- Business case / impact view ---------- */
+.impact-story { margin-bottom: 20px; }
+.impact-story-row { display: flex; align-items: flex-start; gap: 12px; }
+.impact-story-step { flex: 1; text-align: center; padding: 4px 8px; }
+.impact-story-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 10px; color: #fff; }
+.impact-story-icon.navy { background: var(--hp-navy); }
+.impact-story-icon.crit { background: var(--hp-crimson); }
+.impact-story-title { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+.impact-story-text { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.impact-story-arrow { color: var(--text-muted); margin-top: 15px; flex-shrink: 0; }
+.impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.impact-hero { border-radius: var(--radius-card); padding: 18px 20px; margin-bottom: 18px; color: #fff; }
+.impact-hero.crit { background: var(--hp-crimson); }
+.impact-hero-num { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.impact-hero-sub { font-size: 13px; margin-top: 6px; opacity: 0.92; }
+.impact-slider { display: block; margin-bottom: 14px; }
+.impact-slider-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+.impact-slider-val { color: var(--text-primary); font-weight: 600; }
+.impact-slider input[type="range"] { width: 100%; accent-color: var(--hp-navy); }
+.impact-assumptions { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.impact-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.impact-kpi { border-radius: var(--radius-card); padding: 12px 14px; }
+.impact-kpi.ok { background: var(--status-ok-bg); }
+.impact-kpi.info { background: var(--status-info-bg); }
+.impact-kpi.crit { background: var(--status-crit-bg); }
+.impact-kpi-num { font-size: 24px; font-weight: 700; color: var(--text-primary); margin: 4px 0 2px; }
+.impact-note { font-size: 12px; color: var(--text-muted); margin: 4px 0 0; font-style: italic; }
+.impact-empty { font-size: 13px; color: var(--text-muted); margin: 0; }
+.impact-feed { list-style: none; margin: 0; padding: 0; }
+.impact-feed li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border-hairline); font-size: 13px; }
+.impact-feed li:first-child { border-top: none; }
+.impact-feed-kind { text-transform: uppercase; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; min-width: 72px; text-align: center; }
+.impact-feed-kind.restock { background: var(--status-crit-bg); color: var(--status-crit); }
+.impact-feed-kind.approve { background: var(--status-ok-bg); color: var(--status-ok); }
+.impact-feed-kind.transfer { background: var(--status-info-bg); color: var(--status-info); }
+.impact-feed-msg { flex: 1; color: var(--text-primary); }
+.impact-feed-time { color: var(--text-muted); font-size: 12px; }
+.toast { position: fixed; right: 24px; bottom: 24px; background: var(--hp-navy); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 13.5px; box-shadow: 0 10px 30px rgba(11, 37, 69, 0.25); z-index: 50; }
+@media (max-width: 1100px) {
+  .impact-grid { grid-template-columns: 1fr; }
+  .impact-story-row { flex-direction: column; }
+  .impact-story-arrow { transform: rotate(90deg); align-self: center; margin: 0; }
+}
